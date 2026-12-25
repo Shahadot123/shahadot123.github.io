@@ -365,17 +365,48 @@ body.shared.oncover :is(#topbar,nav,#q,#found){display:none!important}
 #sharebox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 #sharebox>div{width:100%;max-width:360px;max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px}
 #sharebox label{display:block;margin:8px 0}#sharebox input[type=radio]{width:auto}
+button.wide{width:100%;margin:0 0 10px;border-radius:14px;padding:10px}
+.drop3{max-height:0;overflow:hidden;opacity:0;transform:translateY(-10px);transition:.3s;visibility:hidden;padding:0 12px}.drop3.open{max-height:220px;opacity:1;transform:none;visibility:visible}.drop3 .on{border:2px solid var(--accent);font-weight:bold}
+.ov{position:fixed;inset:0;z-index:70;background:#0008;display:flex;align-items:center;justify-content:center;padding:14px}.ov[hidden]{display:none}
+.ov>div{background:var(--bg);color:var(--ink);width:100%;max-width:420px;max-height:85vh;overflow:auto;border-radius:22px;padding:16px}.ov header{display:flex;align-items:center}.ov h2{flex:1;margin:0}.ov input{width:100%;margin:10px 0}
+.ov .acc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:8px 0;border-radius:14px;padding:8px}.acc img{width:38px;height:38px;border-radius:50%;background:var(--line)}.acc span{min-width:0;overflow-wrap:anywhere}.acc small{display:block}.acc.on{border:2px solid var(--accent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ov>div{color:#e6d3ab}}:root[data-theme=dark] .ov>div{color:#e6d3ab}
+#setup textarea#name,#setup textarea#owner{min-height:0;height:auto;line-height:1.5;resize:none;background:none;border-bottom:1px solid var(--line);padding:4px 0;min-width:0}
+.ctitle,.cowner,main>h1{white-space:pre-line}
+#diaries .dopen{display:flex;align-items:center;gap:10px}.dmini.dmini{width:38px;height:52px;margin:0;flex:none}
+.inuse{display:flex;align-items:center;gap:5px;color:#1a73e8;font-weight:600}.inuse i{width:10px;height:10px;border-radius:50%;background:#1a73e8}
+#nowon{display:flex;align-items:center;gap:10px;margin:4px 0 8px}#nowon .inuse,#dlist .inuse{display:flex}.ditem.on .dmini{position:relative}.ditem.on .dmini::after{content:'';position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#1a73e8;border:2px solid #fff}
+html:is([data-cv=custom],[data-cv^=k-]) :is(#book .cover,#mini .cover){border-left:0}
+html:is([data-cv=custom],[data-cv^=k-]) body:not(.fs2) :is(#book .cover,#mini .cover){box-shadow:inset 18px 0 0 rgba(0,0,0,.35),inset 0 0 40px rgba(0,0,0,.25)}
+#book .cover,#mini .cover{container-type:size}
+.cover .ctitle{translate:calc(var(--tx,0)*1cqw) calc(var(--ty,0)*1cqh);scale:var(--ts,1)}
+.cover .cowner{translate:calc(var(--ox,0)*1cqw) calc(var(--oy,0)*1cqh);scale:var(--os,1)}
+.cover [data-bent]{display:block;width:100%}.cover [data-bent] svg{display:block;width:100%;overflow:visible}
+.cover [data-bent]:is([data-fx=gold],[data-fx=silver],[data-fx=rainbow],[data-fx=outline]){background:none}
+.cover [data-bent][data-fx=gold]{color:#e9c45a!important}.cover [data-bent][data-fx=silver]{color:#ddd!important}.cover [data-bent][data-fx=rainbow]{color:#ffb13d!important}.cover [data-bent][data-fx=outline]{color:var(--on)!important}
+#setup .with button.mv{width:auto;flex:none;margin:0 4px 0 0;padding:6px 10px;font-size:1.2rem}
+#intro.adj{overflow:hidden}#intro.adj :is(#setup,#burger,#who,#shelfbtn){visibility:hidden}
+#intro.adj #stage{position:fixed;top:0;left:0;right:0;height:50%;z-index:1}
+#adj{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);height:calc(50% - 12px);overflow:auto;z-index:2;background:var(--paper);color:var(--ink);border-radius:22px;padding:12px 16px;box-shadow:0 4px 24px rgba(0,0,0,.35)}
+#adj[hidden]{display:none}#adj div{display:flex;gap:8px;align-items:center;margin:6px 0}#adj button{margin:0;flex:1}#adj button.on{outline:2px solid var(--ink)}#adj label{display:flex;gap:10px;align-items:center;margin:8px 0}#adj label span{width:4.5em;flex:none}#adj input{flex:1;width:100%}#adj output{flex:1;text-align:center}
+@media(orientation:landscape){#intro.adj #stage{right:50%;height:100%}#adj{left:50%;top:8px;height:auto}}
+.strap{display:none}
+html[data-cv^=k-] :is(#book,#mini) .strap{display:flex;align-items:center;justify-content:flex-start;padding-left:7%;position:absolute;right:0;top:56%;width:40%;height:12%;box-sizing:border-box;border-radius:999px 0 0 999px;background:linear-gradient(#ffdce6,#f4b4c8);color:#fff;font-size:2rem;font-style:normal;text-shadow:0 1px 2px #a4506b;box-shadow:0 4px 8px rgba(0,0,0,.3);outline:2px dashed #c9718c;outline-offset:-7px;cursor:pointer;touch-action:none;transform-origin:right center;transition:transform .7s cubic-bezier(.45,0,.25,1),opacity .7s}
+#book .strap.open{transform:perspective(600px) translateX(12%) rotateY(105deg);opacity:0}
+#book .strap.nudge{animation:nudge .45s}@keyframes nudge{25%,75%{transform:translateX(-10px)}50%{transform:translateX(4px)}}
+.dthumb[data-cv^=k-]{position:relative}.dthumb[data-cv^=k-]::after{content:'';position:absolute;right:0;top:55%;width:50%;height:13%;border-radius:9px 0 0 9px;background:#f4b4c8}
+@media(prefers-reduced-motion:reduce){.strap{transition:none!important;animation:none!important}}
 </style></head><body><div id="home"><div class="homecover"><b>MY DIARY</b><button id="hwrite">Write</button><button id="hread">Read</button><button id="hmenu">Menu</button></div></div>
 <div id="intro" hidden><button type="button" id="burger" aria-label="More options">☰</button><small id="who" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:14px">Checking sign-in…</small><button type="button" id="shelfbtn" aria-label="Choose a diary style">📔</button><div id="stage"><div id="mini"></div></div>
 <div id="setup"><h2>Welcome to your diary</h2>
-<label for="name">Diary title</label><div class="with"><input id="name" maxlength="40" placeholder="My Diary"><button type="button" class="pal" data-for="tcolor" aria-label="Title colour">🎨</button></div><div class="island" data-t="tcolor" hidden></div><input type="hidden" id="tcolor">
+<label for="name">Diary title</label><div class="with"><textarea id="name" rows="2" maxlength="60" placeholder="My Diary"></textarea><button type="button" class="pal" data-for="tcolor" aria-label="Title colour">🎨</button></div><div class="island" data-t="tcolor" hidden></div><input type="hidden" id="tcolor">
 <div class="two"><label>Diary name style<select id="tfx"><option value="">Plain</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="engraved">Engraved</option><option value="embossed">Embossed</option><option value="curved">Curved</option><option value="glow">Glowing</option><option value="neon">Neon</option><option value="shadow">Drop shadow</option><option value="3d">3D</option><option value="outline">Outline</option><option value="gold">Gold foil</option><option value="silver">Silver foil</option><option value="rainbow">Rainbow</option><option value="caps">Spaced capitals</option><option value="under">Underlined</option><option value="stamp">Stamped label</option></select></label><label>Writer’s name style<select id="nfx"><option value="">Plain</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="engraved">Engraved</option><option value="embossed">Embossed</option><option value="curved">Curved</option><option value="glow">Glowing</option><option value="neon">Neon</option><option value="shadow">Drop shadow</option><option value="3d">3D</option><option value="outline">Outline</option><option value="gold">Gold foil</option><option value="silver">Silver foil</option><option value="rainbow">Rainbow</option><option value="caps">Spaced capitals</option><option value="under">Underlined</option><option value="stamp">Stamped label</option></select></label></div><div class="two"><label>Page font<select id="font"><option value="Newsreader">Classic</option><option value="Caveat">Handwritten</option><option value="Dancing Script">Cursive</option><option value="Patrick Hand">Neat print</option><option value="Special Elite">Typewriter</option><option>Indie Flower</option><option>Shadows Into Light</option><option>Kalam</option><option>Gochi Hand</option><option>Satisfy</option><option>Pacifico</option><option>Great Vibes</option><option>Homemade Apple</option><option>Amatic SC</option><option>Comic Neue</option><option>Nunito</option><option>Lora</option><option>Playfair Display</option><option>Courier Prime</option><option>Sacramento</option><option>Allura</option><option>Parisienne</option><option>Caveat Brush</option><option>Architects Daughter</option><option>Permanent Marker</option><option>Rock Salt</option><option>Reenie Beanie</option><option>Quicksand</option><option>Comfortaa</option><option>Fredoka</option><option>Merriweather</option><option>Cormorant Garamond</option><option>Nothing You Could Do</option></select></label>
 <label>Page style<select id="pstyle"><option value="custom">Custom photo</option><option value="lined">Lined</option><option value="wide">Margin lined</option><option value="plain">No lines</option><option value="old">Old page</option><option value="dot">Dotted</option><option value="graph">Graph</option><option value="big">Big grid</option><option value="cornell">Cornell notes</option><option value="music">Music staff</option><option value="hearts">Hearts</option><option value="pastel">Pastel stripes</option><option value="night">Night sky</option><optgroup label="Happy"><option value="sunny">Sunny day</option><option value="party">Celebration</option></optgroup><optgroup label="Love"><option value="rose">Rose garden</option><option value="blush">Blush</option></optgroup><optgroup label="Calm"><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="lavender">Lavender</option></optgroup><optgroup label="Sad or thoughtful"><option value="rain">Rainy day</option><option value="moon">Moonlight</option></optgroup><optgroup label="Angry"><option value="ember">Let it out</option></optgroup><optgroup label="Seasons"><option value="spring">Spring blossom</option><option value="autumn">Autumn leaves</option><option value="winter">Winter snow</option></optgroup><optgroup label="Craft"><option value="kraft">Kraft paper</option><option value="chalk">Chalkboard</option><option value="blue">Blueprint</option></optgroup></select></label></div><div class="two"><label>Audio style<select id="adeco"><option value="custom">Custom emoji</option><option value="" selected>None</option><option value="🩹">🩹 Plaster</option><option value="📌">📌 Pushpin</option><option value="📍">📍 Pin</option><option value="📎">📎 Paperclip</option><option value="🖇️">🖇️ Linked clips</option><option value="✏️">✏️ Pencil</option><option value="🎀">🎀 Ribbon</option><option value="⭐">⭐ Star</option><option value="❤️">❤️ Heart</option><option value="🌸">🌸 Blossom</option></select></label><label>Pic style<select id="pdeco"><option value="custom">Custom emoji</option><option value="" selected>None</option><option value="🩹">🩹 Plaster</option><option value="📌">📌 Pushpin</option><option value="📍">📍 Pin</option><option value="📎">📎 Paperclip</option><option value="🖇️">🖇️ Linked clips</option><option value="✏️">✏️ Pencil</option><option value="🎀">🎀 Ribbon</option><option value="⭐">⭐ Star</option><option value="❤️">❤️ Heart</option><option value="🌸">🌸 Blossom</option></select></label></div><div id="deco" hidden><input id="dsearch" type="search" placeholder="Search emoji..." aria-label="Search emoji"><small id="dnone" hidden>No emoji found.</small><div id="dgrid" class="emos"></div></div><div id="bgrow" hidden><button type="button" id="bgpick">📷 Choose background photo</button> <small id="bgmsg"></small><input id="bgfile" type="file" accept="image/*" hidden></div>
 <label>Gap between lines: <b id="gapv">32</b><input id="gap" type="range" min="24" max="64" value="32"></label>
 <label>Different style for some pages</label><div class="range"><input id="rfrom" type="number" min="1" inputmode="numeric" placeholder="From page" aria-label="From page"><input id="rto" type="number" min="1" inputmode="numeric" placeholder="To page" aria-label="To page"><select id="rstyle" aria-label="Style for these pages"></select><button type="button" id="radd">Add</button></div><small id="rmsg"></small><div id="rules"></div>
 <div class="with"><label>Diary colour</label><button type="button" class="pal" data-for="color" aria-label="Diary colour">🎨</button></div><div class="island" data-t="color" hidden></div><input type="hidden" id="color">
 <label>Initiation date<input id="since" type="date"></label>
-<label for="owner">Name</label><div class="with"><input id="owner" maxlength="40" placeholder="Your name" autocomplete="name"><button type="button" class="pal" data-for="ocolor" aria-label="Name colour">🎨</button></div><div class="island" data-t="ocolor" hidden></div><input type="hidden" id="ocolor">
+<label for="owner">Name</label><div class="with"><textarea id="owner" rows="2" maxlength="60" placeholder="Your name" autocomplete="name"></textarea><button type="button" class="pal" data-for="ocolor" aria-label="Name colour">🎨</button></div><div class="island" data-t="ocolor" hidden></div><input type="hidden" id="ocolor">
 <button class="main" id="go">Open the diary</button><button type="button" id="back">Back to main page</button></div></div>
 <div id="shelf" hidden><div role="dialog" aria-label="Diary styles"><header><h2>Choose your diary</h2><button type="button" id="shelfx" aria-label="Close">✕</button></header><p id="shelfmsg" role="status"></p><div id="shelves"></div></div></div>
 <div id="prefs" hidden><div><button type="button" id="pback">← Back</button><h3>Animations</h3><label class="sw-row">Book Animation<input type="checkbox" role="switch" data-p="ba"></label><label class="sw-row">Page Animation<input type="checkbox" role="switch" data-p="pa"></label><h3>Sound</h3><label class="sw-row">Cover Pg Sound<input type="checkbox" role="switch" data-p="cs"></label><label class="sw-row">Pg Sound<input type="checkbox" role="switch" data-p="ps"></label><div class="pclear"><button type="button" id="adddiary">＋ Add Diary</button><button type="button" id="wipe">🗑 Clear Entire Diary</button><p id="wipemsg" role="status"></p></div><div class="pfoot"><button type="button" id="share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg> Share</button><button type="button" id="logout">Log out</button></div></div></div>
@@ -387,7 +418,7 @@ body.shared.oncover :is(#topbar,nav,#q,#found){display:none!important}
 <h1>My Diary</h1>
 <p id="status">Opening your diary…</p>
 <input id="q" type="search" placeholder="Search words, date or page number" aria-label="Search the diary"><div id="found"></div>
-<div id="book"><section class="page cover" id="cover" tabindex="0" role="button"><b class="ctitle">My Diary</b><b class="cowner"></b></section><section class="page" id="form" inert><div class="inner">
+<div id="book"><section class="page cover" id="cover" tabindex="0" role="button"><b class="ctitle">My Diary</b><b class="cowner"></b><i class="strap" role="button" tabindex="0" aria-label="Unlock the diary">✿</i></section><section class="page" id="form" inert><div class="inner">
 <div class="when"><input id="date" type="date" aria-label="Date"><input id="time" type="time" aria-label="Time"></div>
 <textarea id="title" rows="1" placeholder="Title" maxlength="120" aria-label="Title"></textarea>
 <div class="mood"><button type="button" id="emo" class="emo" aria-label="Choose an emoji">😊</button><textarea id="mtext" rows="1" maxlength="120" placeholder="Your mood..." aria-label="Mood"></textarea><input type="hidden" id="mood"></div><div id="emowrap" hidden><input id="esearch" type="search" placeholder="Search emoji..." aria-label="Search emoji"><small id="enone" hidden>No emoji found. Try another word.</small><div id="emos" class="emos"></div></div>
@@ -423,6 +454,7 @@ if(SHARE){document.body.classList.add('shared','oncover');Storage.prototype.getI
 (()=>{
  if(!window.firebase)return;
  firebase.initializeApp({apiKey:"AIzaSyDJOPmH8VScGZNI3tZqBjNqhhVUxwGOcGc",authDomain:"my-diary-c6680.firebaseapp.com",projectId:"my-diary-c6680",storageBucket:"my-diary-c6680.firebasestorage.app",messagingSenderId:"1082453502032",appId:"1:1082453502032:web:c1e642a6ca774cc91c4955"});
+ try{firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
  const auth=firebase.auth(),user=new Promise(ok=>{const off=auth.onAuthStateChanged(u=>{off();ok(u)})});
  // diary content is stored as text, because Firestore rejects lists inside lists
  const wrap=d=>({j:JSON.stringify(d)});
@@ -432,18 +464,19 @@ if(SHARE){document.body.classList.add('shared','oncover');Storage.prototype.getI
   const shelf=read('diary-shelf'),list=shelf?shelf.list:[{id:''}];
   for(const{id}of list){
    const k=n=>id?n+':'+id:n,p=id?'D'+id+'__':'';
-   for(const[n,v]of Object.entries(read(k('diary'))||{}))await ref.doc(p+n).set(wrap(v));
+   for(const[n,v]of Object.entries(read(k('diary'))||{}))ref.doc(p+n).set(wrap(v)).catch(()=>{});
    const marks=read(k('diary-marks')),look=read(k('diary-look'));
-   if(marks)await ref.doc(p+'bookmarks').set(wrap({list:marks}));
-   if(look)await ref.doc(p+'settings').set(wrap(look));
+   if(marks)ref.doc(p+'bookmarks').set(wrap({list:marks}));
+   if(look)ref.doc(p+'settings').set(wrap(look));
   }
-  if(shelf)await ref.doc('shelf').set(wrap(shelf));
+  if(shelf)ref.doc('shelf').set(wrap(shelf));
  }
+ const dirty=window.dirtyDocs=new Set();
  const db={collection:()=>{
   const ref=firebase.firestore().collection('diaries').doc(auth.currentUser.uid).collection('docs');
   return{
-   doc:id=>({set:v=>ref.doc(id).set(wrap(v)),delete:()=>ref.doc(id).delete()}),
-   get:async()=>{let s=await ref.get();if(s.empty){await upload(ref);s=await ref.get()}return{docs:s.docs.map(d=>({id:d.id,data:()=>JSON.parse(d.data().j)}))}}
+   doc:id=>({set:v=>{dirty.add(id);return ref.doc(id).set(wrap(v))},delete:()=>{dirty.add(id);return ref.doc(id).delete()}}),
+   get:async source=>{let s=await ref.get(source?{source}:undefined);if(s.empty&&!source){if(s.metadata.fromCache)throw new Error('offline');await upload(ref);s=await ref.get()}return{docs:s.docs.map(d=>({id:d.id,data:()=>JSON.parse(d.data().j)}))}}
   };
  }};
  window.claude={use:async name=>{const u=await user;if(!u)return null;return name==='db'?db:name==='user'?{id:async()=>u.uid}:null}};
@@ -466,7 +499,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 </script>
 <script>
 const $=i=>document.getElementById(i);
-let col=null,entries={},page=-1,marks={},ready=false;
+let col=null,entries={},page=-1,marks={},ready=false,pendingCover=null,loadError='';
+try{pendingCover=JSON.parse(localStorage.getItem('diary-pendingcover'))}catch(e){}
 const F=['date','time','title','mood'],BLANKS=50;
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const clock=()=>new Date().toTimeString().slice(0,5);
@@ -884,7 +918,7 @@ $('form').querySelector('.nextb').onclick=()=>{
 function render(){
  document.body.classList.toggle('oncover',page<0);
  requestAnimationFrame(()=>{fitAll();growTitle();growMood()});
- $('cover').hidden=page>=0;$('close').hidden=page<0;$('stylebtn').hidden=page<0||reading;if(page<0)showTools(false);ribbon();
+ $('cover').hidden=page>=0;if(page>=0)$('cover').querySelector('.strap').classList.remove('open');$('close').hidden=page<0;$('stylebtn').hidden=page<0||reading;if(page<0)showTools(false);ribbon();
  if(page<0){$('form').hidden=true;$('num').textContent='';return}
  const k=key(),v=entries[k]||{date:today(),time:clock(),title:'',mood:'',text:''};
  const top=!$('form').hidden&&$('form').dataset.key===k?$('form').scrollTop:memo.t[k]||0;
@@ -965,7 +999,15 @@ function migrate(){
  const used=new Set(Object.values(entries).map(e=>e.page));let n=0;
  for(const[id,v]of sorted())if(v.page===undefined){while(used.has(n))n++;v.page=n;used.add(n);push(id)}
 }
-function start(){ready=true;$('form').inert=false;migrate();render()}
+function start(){ready=true;$('form').inert=false;migrate();render();
+ if(pendingCover){const c=pendingCover;pendingCover=null;try{localStorage.removeItem('diary-pendingcover')}catch(e){}setCover(c.cover,c.coverImg)}}
+function setCover(cover,coverImg){
+ settings.cover=cover;if(coverImg)settings.coverImg=coverImg;
+ if(ready){saveLook();$('shelfmsg').textContent='Your cover is on.'}
+ else{pendingCover={cover,coverImg};try{localStorage.setItem('diary-pendingcover',JSON.stringify(pendingCover))}catch(e){}
+  $('shelfmsg').textContent='Your cover is on.'+(loadError?' Loading failed ('+loadError+'): check your internet and reopen.':'')}
+ wear();
+}
 const shown=()=>page<0?$('cover'):$('form');
 const N=12;
 let g=null,timer=null,busy=false;
@@ -1102,7 +1144,8 @@ $('book').onpointermove=e=>{
  if(Math.hypot(dx,dy)>10)stopHold();
  if(!g.dir){
   if(atCorner(g.x,g.y)?Math.abs(dx)<6:Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy))return;
-  document.activeElement.blur();$('book').setPointerCapture(e.pointerId);
+  if(locked()){g=null;stopHold();nudge();return}
+   document.activeElement.blur();$('book').setPointerCapture(e.pointerId);
   if(!prefs.pa){const to=page+(dx<0?(page<0?(settings.last||0)+1:1):-1);g=null;stopHold();turnTo(to);return}
   if(!begin(dx<0?(page<0?(settings.last||0)+1:1):-1)){g=null;return}
  }
@@ -1121,14 +1164,25 @@ const release=e=>{
 };
 addEventListener('pointerup',release);addEventListener('pointercancel',release);
 $('book').oncontextmenu=e=>{if(g)e.preventDefault()};
-function jump(to){
+function jump(to){if(to>=0&&locked())return nudge();
  if(to<-1||to>=total())return;
  if(page>=0){memo.t[$('form').dataset.key]=$('form').scrollTop;remember()}
  page=to;render();
  if(page>=0&&ready&&!reading){settings.last=page;try{localStorage.setItem(LK('diary-look'),JSON.stringify(settings))}catch(e){}if(col)push('settings')}
  shown().animate([{opacity:.35},{opacity:1}],{duration:200,easing:'ease-out'});
 }
+const strap=$('cover').querySelector('.strap');
+const locked=()=>page<0&&(document.documentElement.dataset.cv||'').startsWith('k-')&&!strap.classList.contains('open');
+function nudge(){strap.classList.remove('nudge');void strap.offsetWidth;strap.classList.add('nudge');say('Tap or swipe the lock to open.')}
+function unlock(){if(busy||!locked())return;g=null;clearTimeout(timer);strap.classList.remove('nudge');strap.classList.add('open');setTimeout(()=>{if(page<0){g=null;turnTo(settings.last||0)}setTimeout(()=>{if(page<0&&!busy)strap.classList.remove('open')},600)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:700)}
+let downOn=false;
+strap.onpointerdown=e=>{e.stopPropagation();downOn=true;try{strap.setPointerCapture(e.pointerId)}catch(x){}};
+strap.onpointerup=e=>{e.stopPropagation();if(downOn)unlock();downOn=false};
+strap.onpointercancel=()=>downOn=false;
+strap.onclick=e=>{e.stopPropagation();unlock()};
+strap.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();unlock()}};
 function turnTo(to){
+ if(to>=0&&!busy&&!g&&locked())return nudge();
  if(busy||g||to===page)return;
  stopHold();
  if(!(leaving?prefs.ba:prefs.pa))return jump(to);
@@ -1136,7 +1190,7 @@ function turnTo(to){
  const h=g,ok=begin(to-page);g=null;if(ok)finish(h,true);
 }
 $('cover').onclick=()=>turnTo(settings.last||0);
-$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turnTo(settings.last||0)}};
+$('cover').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();locked()?unlock():turnTo(settings.last||0)}};
 $('close').onclick=()=>turnTo(-1);
 let settings={};
 try{settings=JSON.parse(localStorage.getItem(LK('diary-look')))||{}}catch(e){}
@@ -1238,34 +1292,40 @@ $('dsearch').oninput=e=>{
  $('dnone').hidden=any;
 };
 $('dgrid').onclick=e=>{const b=e.target.closest('button');if(!b||!picking)return;cust[picking]=b.textContent;$('deco').hidden=true;touched=true;look()};
-function nameFx(sel,fx){
+let pos;
+const fixPos=p=>({t:{x:0,y:0,s:1,b:0,...(p&&p.t)},o:{x:0,y:0,s:1,b:0,...(p&&p.o)}});
+function placeNames(){const st=document.documentElement.style;for(const k of['t','o'])for(const a of['x','y','s'])st.setProperty('--'+k+a,pos[k][a])}
+function nameFx(sel,fx,bend=0){
  document.querySelectorAll(sel).forEach(n=>{
-  const text=n.textContent;n.dataset.fx=fx;
-  if(fx!=='curved'||!text)return;
+  const text=n.textContent;n.dataset.fx=fx;n.toggleAttribute('data-bent',!!bend&&!!text);
+  if((fx!=='curved'&&!bend)||!text)return;
+   const k=(fx==='curved'?80:0)+bend*1.2,flat=parseFloat(getComputedStyle(n).fontSize)*300/(n.parentNode.clientWidth||360);
   const NS='http://www.w3.org/2000/svg',make=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-  const id='arc'+Math.random().toString(36).slice(2),svg=make('svg',{viewBox:'0 0 300 100',role:'img','aria-label':text}),size=Math.min(sel==='.ctitle'?40:26,460/[...text].length);
-  const words=make('text',{fill:'currentColor','font-size':size,'text-anchor':'middle'}),path=make('textPath',{href:'#'+id,startOffset:'50%'});
-  path.textContent=text;words.append(path);svg.append(make('path',{id,d:'M10 90 Q150 10 290 90',fill:'none'}),words);n.textContent='';n.append(svg);
+  const lines=text.split('\n').filter(l=>l.trim()),svg=make('svg',{viewBox:'0 0 300 '+(50+50*lines.length),role:'img','aria-label':lines.join(' ')}),size=Math.min(fx!=='curved'?flat:sel==='.ctitle'?40:26,460/Math.max(1,...lines.map(l=>[...l].length)));
+  lines.forEach((l,i)=>{const id='arc'+Math.random().toString(36).slice(2),y=i*50,words=make('text',{fill:'currentColor','font-size':size,'text-anchor':'middle'}),path=make('textPath',{href:'#'+id,startOffset:'50%'});
+   path.textContent=l;words.append(path);svg.append(make('path',{id,d:'M10 '+(50+k/2+y)+' Q150 '+(50-k/2+y)+' 290 '+(50+k/2+y),fill:'none'}),words)});
+  n.textContent='';n.append(svg);
  });
 }
 function look(){
  paintBg();paintDeco();
  $('gapv').textContent=$('gapt').textContent=base();$('gap2').value=base();eff=0;$('form').style.removeProperty('--gap');document.documentElement.style.setProperty('--gap',base()+'px');
  $('form').dataset.ps=styleFor(page);
- const name=$('name').value.trim()||'My Diary';
+ const name=$('name').value.trim().split('\n').slice(0,2).join('\n')||'My Diary';
  document.querySelectorAll('.ctitle,main>h1').forEach(n=>n.textContent=name);
  document.querySelectorAll('.cowner').forEach(n=>{n.textContent=$('owner').value.trim();n.style.color=$('ocolor').value});
  document.querySelectorAll('.ctitle').forEach(n=>n.style.color=$('tcolor').value);
- nameFx('.ctitle',$('tfx').value);nameFx('.cowner',$('nfx').value);mark();
+ nameFx('.ctitle',$('tfx').value,pos.t.b);nameFx('.cowner',$('nfx').value,pos.o.b);placeNames();mark();
  const r=document.documentElement.style;r.setProperty('--f',"'"+$('font').value+"'");r.setProperty('--accent',$('color').value);const h=$('color').value.slice(1),lum=[0,2,4].reduce((a,i,j)=>a+parseInt(h.substr(i,2),16)*[.299,.587,.114][j],0);r.setProperty('--on',lum>150?'#2b1c10':'#f6e7c4');
 }
-function fill(){if(typeof wear==='function'&&document.getElementById('coverstyle'))wear();$('name').value=settings.name||'';$('font').value=settings.font||'Newsreader';$('pstyle').value=settings.pstyle||'lined';$('adeco').value=settings.adeco||'';$('pdeco').value=settings.pdeco||'';cust.adeco=settings.acust||'';cust.pdeco=settings.pcust||'';ranges=[...(settings.ranges||[])].map(r=>Array.isArray(r)?r:[r.a,r.b,r.s]);rules();$('color').value=settings.color||'#7a3f24';$('gap').value=settings.gapSet&&settings.gap||32;$('since').value=settings.since||today();$('owner').value=settings.owner||'';$('ocolor').value=settings.ocolor||'';$('tcolor').value=settings.tcolor||'';$('tfx').value=settings.tfx||'';$('nfx').value=settings.nfx||'';look()}
+function fill(){if(typeof wear==='function'&&document.getElementById('coverstyle'))wear();pos=fixPos(settings.pos);$('name').value=settings.name||'';$('font').value=settings.font||'Newsreader';$('pstyle').value=settings.pstyle||'lined';$('adeco').value=settings.adeco||'';$('pdeco').value=settings.pdeco||'';cust.adeco=settings.acust||'';cust.pdeco=settings.pcust||'';ranges=[...(settings.ranges||[])].map(r=>Array.isArray(r)?r:[r.a,r.b,r.s]);rules();$('color').value=settings.color||'#7a3f24';$('gap').value=settings.gapSet&&settings.gap||32;$('since').value=settings.since||today();$('owner').value=settings.owner||'';$('ocolor').value=settings.ocolor||'';$('tcolor').value=settings.tcolor||'';$('tfx').value=settings.tfx||'';$('nfx').value=settings.nfx||'';look()}
 const mini=copyOf($('cover'));for(let n=12;n>0;n--){const i=document.createElement('i');i.className=n===12||n<3?'back':n%3?'':'alt';i.style.transform='translateZ('+(-3.4*n)+'px)';$('mini').append(i)}
 $('mini').append(mini);
 // same projection as the CSS: perspective 900, scale .46, rotateX 64deg, rotateZ 22deg
 const view={rz:22,rx:64},goal={rz:22,rx:64};
 const turn=a=>((a+180)%360+360)%360-180;
-const zoom3d=()=>.46*Math.min(1,.8+.2*Math.abs(Math.sin(view.rx*Math.PI/180))/.89);
+let adjK=0,adjTo=0;
+const zoom3d=()=>{const z=.46*Math.min(1,.8+.2*Math.abs(Math.sin(view.rx*Math.PI/180))/.89);if(!adjK)return z;const s=$('stage'),m=$('mini');return z+(Math.min((s.clientHeight-28)/m.offsetHeight,(s.clientWidth-32)/m.offsetWidth)-z)*adjK};
 const miniPose=()=>'translate(-50%,-50%) scale('+zoom3d()+') rotateX('+turn(view.rx)+'deg) rotateZ('+turn(view.rz)+'deg)';
 function drawBook(){
  const st=$('stage'),m=$('mini'),I=$('intro');
@@ -1300,7 +1360,7 @@ function drawBook(){
   outline(z);x.fillStyle=back||!n?accent:n%3?'#efdfbb':'#c4a875';x.fill();
   if(back){x.fillStyle='rgba(0,0,0,.45)';x.fill()}
   x.strokeStyle=x.fillStyle=back||!n?accent:n%3?'#efdfbb':'#c4a875';x.lineWidth=1.6*d;if(Math.abs(Math.cos(rx))<.25)x.stroke();
-  if(!front&&n===12){x.fillStyle=accent;x.fill();x.strokeStyle='#c99a52';x.lineWidth=d;x.stroke()}
+  if(!front&&n===12){x.fillStyle=accent;x.fill();x.strokeStyle='#c99a52';x.lineWidth=d;x.stroke();}
  }
  // solid side walls between the two covers, so nothing shows through at any angle
  const rim=[];
@@ -1332,12 +1392,12 @@ const tilt=v=>v;
 function showPose(){if($('intro').classList.contains('moving'))return;$('mini').style.transform=miniPose();drawBook()}
 function step3d(){
  if(!hold){goal.rz+=vz;goal.rx=tilt(goal.rx+vx);vz*=.93;vx*=.93}
- view.rz+=(goal.rz-view.rz)*.35;view.rx+=(goal.rx-view.rx)*.35;showPose();
- const still=Math.abs(goal.rz-view.rz)+Math.abs(goal.rx-view.rx)+Math.abs(vz)+Math.abs(vx)<.1;
+ view.rz+=(goal.rz-view.rz)*.35;view.rx+=(goal.rx-view.rx)*.35;adjK+=(adjTo-adjK)*.25;if(Math.abs(adjTo-adjK)<.005)adjK=adjTo;showPose();
+ const still=Math.abs(goal.rz-view.rz)+Math.abs(goal.rx-view.rx)+Math.abs(vz)+Math.abs(vx)<.1&&adjK===adjTo;
  frame=hold||!still?requestAnimationFrame(step3d):0;
 }
 const turnBook=()=>{if(!frame)frame=requestAnimationFrame(step3d)};
-function restPose(){cancelAnimationFrame(frame);frame=0;hold=null;vz=vx=0;view.rz=goal.rz=22;view.rx=goal.rx=64;$('mini').style.transform='';$('mini').style.opacity=''}
+function restPose(){cancelAnimationFrame(frame);frame=0;hold=null;adjK=adjTo=0;vz=vx=0;view.rz=goal.rz=22;view.rx=goal.rx=64;$('mini').style.transform='';$('mini').style.opacity=''}
 $('stage').onpointerdown=e=>{
  if(e.button||$('intro').classList.contains('moving'))return;e.preventDefault();
  try{$('stage').setPointerCapture(e.pointerId)}catch(x){}
@@ -1350,10 +1410,32 @@ $('stage').onpointermove=e=>{
 };
 $('stage').onpointerup=$('stage').onpointercancel=e=>{
  if(!hold||e.pointerId!==hold.id)return;
- if(hold.moved<8){vz=vx=0;if(e.timeStamp-lastTap<350){goal.rz=22+360*Math.round((view.rz-22)/360);goal.rx=64+360*Math.round((view.rx-64)/360)}lastTap=e.timeStamp}
+ if(hold.moved<8){vz=vx=0;if(e.timeStamp-lastTap<350){const hz=adjTo?0:22,hx=adjTo?0:64;goal.rz=hz+360*Math.round((view.rz-hz)/360);goal.rx=hx+360*Math.round((view.rx-hx)/360)}lastTap=e.timeStamp}
  else if(e.timeStamp-hold.t>80||matchMedia('(prefers-reduced-motion:reduce)').matches)vz=vx=0;
  hold=null;turnBook();
 };
+(()=>{
+ const P=document.createElement('div');P.id='adj';P.hidden=true;
+ const row=(a,n,min,max)=>'<label><span>'+n+'</span><input type="range" data-a="'+a+'" min="'+min+'" max="'+max+'"></label>';
+ P.innerHTML='<div><button type="button" data-k="t">Diary name</button><button type="button" data-k="o">Writer’s name</button></div>'+row('x','X axis',-45,45)+row('y','Y axis',-45,45)+'<div><span>Text size</span><button type="button" data-z="-0.1" aria-label="Smaller text">−</button><output></output><button type="button" data-z="0.1" aria-label="Bigger text">+</button></div>'+row('b','Bend',-100,100)+'<small></small><div><button type="button" id="areset">Reset</button><button type="button" id="adone">Done</button></div>';
+ $('intro').append(P);
+ let k='t',wait=0,top0=0;
+ const show=()=>{P.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));P.querySelectorAll('input').forEach(i=>i.value=pos[k][i.dataset.a]);P.querySelector('output').textContent=Math.round(pos[k].s*100)+'%';P.querySelector('small').textContent=k==='o'&&!$('owner').value.trim()?'Type your name first to see it move.':'Drag the diary to rotate. Double-tap to face it front.'};
+ // redraw only the name being bent, once per frame
+ const rebend=()=>{if(wait)return;wait=requestAnimationFrame(()=>{wait=0;const t=k==='t',sel=t?'.ctitle':'.cowner',text=t?$('name').value.trim().split('\n').slice(0,2).join('\n')||'My Diary':$('owner').value.trim();document.querySelectorAll(sel).forEach(n=>n.textContent=text);nameFx(sel,$(t?'tfx':'nfx').value,pos[k].b)})};
+ const move=(to,rz,rx)=>{adjTo=to;vz=vx=0;goal.rz=rz+360*Math.round((view.rz-rz)/360);goal.rx=rx+360*Math.round((view.rx-rx)/360);if(matchMedia('(prefers-reduced-motion:reduce)').matches){adjK=to;view.rz=goal.rz;view.rx=goal.rx}showPose();turnBook()};
+ for(const[c,key]of[['tcolor','t'],['ocolor','o']]){
+  const b=document.createElement('button');b.type='button';b.className='mv';b.textContent='✥';b.setAttribute('aria-label','Position and size');
+  b.onclick=()=>{if($('intro').classList.contains('moving'))return;k=key;document.activeElement.blur();top0=$('intro').scrollTop;$('intro').classList.add('adj');P.hidden=false;show();move(1,0,0)};
+  document.querySelector('[data-for='+c+']').before(b);
+ }
+ P.oninput=e=>{const a=e.target.dataset.a;pos[k][a]=+e.target.value;a==='b'?rebend():placeNames()};
+ P.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){k=b.dataset.k;show()}
+  else if(b.dataset.z){pos[k].s=Math.round(Math.min(2.2,Math.max(.5,pos[k].s+ +b.dataset.z))*10)/10;placeNames();show()}
+  else if(b.id==='areset'){pos[k]=fixPos()[k];placeNames();rebend();show()}
+  else{P.hidden=true;$('intro').classList.remove('adj');$('intro').scrollTop=top0;move(0,22,64);touched=true;if(ready)saveLook()}};
+})();
 $('setup').oninput=$('setup').onchange=()=>{touched=true;look()};
 fill();
 $('go').onclick=async()=>{
@@ -1400,8 +1482,8 @@ $('menu').onclick=()=>{
 };
 let reading=false;
 function saveLook(){
- setTimeout(()=>{const d=shelf.list.find(x=>x.id===shelf.active);if(d){d.name=settings.name||'';saveShelf()}});
- settings={cover:settings.cover||'classic',gapSet:!!settings.gapSet,gap:base(),name:$('name').value.trim(),font:$('font').value,color:$('color').value,since:$('since').value,owner:$('owner').value.trim(),ocolor:$('ocolor').value,adeco:$('adeco').value,pdeco:$('pdeco').value,acust:cust.adeco,pcust:cust.pdeco,bg:settings.bg||'',tcolor:$('tcolor').value,tfx:$('tfx').value,nfx:$('nfx').value,pstyle:$('pstyle').value,ranges:ranges.map(r=>({a:r[0],b:r[1],s:r[2]})),last:settings.last||0};
+ setTimeout(()=>{const d=shelf.list.find(x=>x.id===shelf.active);if(d){d.name=settings.name||'';d.cover=settings.cover;d.coverImg=settings.coverImg||'';saveShelf()}});
+ settings={cover:settings.cover||'classic',coverImg:settings.coverImg||'',gapSet:!!settings.gapSet,gap:base(),name:$('name').value.trim(),font:$('font').value,color:$('color').value,since:$('since').value,owner:$('owner').value.trim(),ocolor:$('ocolor').value,adeco:$('adeco').value,pdeco:$('pdeco').value,acust:cust.adeco,pcust:cust.pdeco,bg:settings.bg||'',tcolor:$('tcolor').value,tfx:$('tfx').value,nfx:$('nfx').value,pstyle:$('pstyle').value,ranges:ranges.map(r=>({a:r[0],b:r[1],s:r[2]})),last:settings.last||0,pos:fixPos(pos)};
  try{localStorage.setItem(LK('diary-look'),JSON.stringify(settings))}catch(e){}
  if(col)col.doc('settings').set(settings).catch(()=>say('Couldn’t save your diary’s look to your account.'));
 }
@@ -1462,7 +1544,7 @@ async function wipe(){
  if(!col){keep();try{localStorage.setItem(LK('diary-marks'),'{}')}catch(e){}}
  if(!failed){
   // also clears files left on this device by photos or recordings removed earlier
-  if(shelf.list.length<2)idb('readonly',m=>m.getAllKeys()).then(keys=>keys.filter(id=>id!==settings.bg).forEach(id=>dropMedia(String(id)))).catch(()=>{});
+  if(shelf.list.length<2&&!settings.coverImg)idb('readonly',m=>m.getAllKeys()).then(keys=>keys.filter(id=>id!==settings.bg).forEach(id=>dropMedia(String(id)))).catch(()=>{});
   memo.t={};memo.s={};memo.d={};remember();
   settings.last=0;try{localStorage.setItem(LK('diary-look'),JSON.stringify(settings))}catch(e){}
   if(col)push('settings');
@@ -1516,6 +1598,45 @@ const COVERS={
   ['denim','Denim','#2f4d6e','#f4f7fb',[stitch,'repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 1px,transparent 1px 4px)','linear-gradient(135deg,#4d7099,#2b4667)']],
   ['wood','Wooden cover','#6e4522','#fff0d0',['repeating-linear-gradient(93deg,rgba(60,30,10,.35) 0 2px,transparent 2px 9px,rgba(255,220,170,.12) 9px 11px,transparent 11px 19px)','linear-gradient(90deg,#8a5a2e,#b07a42,#7d4f28)']]]
 };
+COVERS['More covers']=[['sunset','Sunset','#8a3550','#fff',['linear-gradient(160deg,#ff9a6c,#c2456b 55%,#4b2a63)']],['ocean','Ocean','#0d4f6e','#fff',['linear-gradient(160deg,#5ec6d6,#12728f 50%,#083352)']],['forest','Forest','#1f4a2c','#f4f1d0',['linear-gradient(160deg,#5d8f4e,#1f4a2c 60%,#0e2416)']],['rose','Rose gold','#a8626a','#fff',['linear-gradient(135deg,#f7d0c4,#c9818a 45%,#8e4d5c)']],['aurora','Aurora','#173a55','#fff',['linear-gradient(145deg,#0b1a3a,#1f8a70 45%,#7b3fa0 75%,#0b1a3a)']],['gold','Royal gold','#8a6a1d','#2b1c05',['linear-gradient(135deg,#f8e59a,#b98d27 45%,#f3d772 60%,#8a6a1d)']],['lavender','Lavender','#5e4a8a','#fff',['linear-gradient(170deg,#c9b6f2,#8a70c4,#4c3a75)']],['midnight','Midnight','#101528','#dfe6ff',['linear-gradient(160deg,#2b3560,#0a0d1c)']],['peach','Peach','#c9725a','#3d1c10',['linear-gradient(150deg,#ffe0c2,#ffab8a,#e2806a)']],['mint','Mint','#2f7d6d','#0d332b',['linear-gradient(150deg,#e2fff2,#8fd9c2,#4aa793)']],['crimson','Crimson','#6e1018','#ffe9c9',['linear-gradient(120deg,#a3222c,#5a0a12)']],['slate','Slate','#38424c','#fff',['linear-gradient(120deg,#6b7885,#2a323b)']]];
+COVERS['New covers']=[['x-cherry','Cherry','#8e1f45','#ffffff',['linear-gradient(160deg,#d6456a,#8e1f45 55%,#450a22)']],
+['x-mint','Mint','#22705f','#ffffff',['linear-gradient(160deg,#3f9c85,#22705f 55%,#0f3f35)']],
+['x-peach','Peach dusk','#a84d4a','#ffffff',['linear-gradient(160deg,#d9775c,#a84d4a 55%,#5c2740)']],
+['x-royal','Royal blue','#22388a','#ffffff',['linear-gradient(160deg,#3c64c8,#22388a 55%,#0e1747)']],
+['x-slate','Slate','#45505c','#ffffff',['linear-gradient(160deg,#6b7785,#45505c 55%,#222a33)']],
+['x-plum','Plum','#5a2a66','#ffffff',['linear-gradient(160deg,#8c4a8f,#5a2a66 55%,#2a1035)']],
+['x-coffee','Coffee','#5a3b29','#ffffff',['linear-gradient(160deg,#8a6248,#5a3b29 55%,#2b1a10)']],
+['x-emerald','Emerald','#0e6647','#ffffff',['linear-gradient(160deg,#1f9d6b,#0e6647 55%,#053524)']],
+['x-candy','Candy stripes','#c93f66','#ffffff',['repeating-linear-gradient(45deg,#c93f66 0 9%,#a92f52 9% 18%)']],
+['x-navy','Navy stripes','#1f3a5f','#ffffff',['repeating-linear-gradient(90deg,#1f3a5f 0 9%,#294a76 9% 18%)']],
+['x-olive','Olive stripes','#56652f','#ffffff',['repeating-linear-gradient(135deg,#56652f 0 9%,#68793b 9% 18%)']],
+['x-teal','Teal stripes','#146a70','#ffffff',['repeating-linear-gradient(0deg,#146a70 0 9%,#1c7f86 9% 18%)']],
+['x-plaid','Plaid','#7c2630','#ffffff',['repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 8%,transparent 8% 20%)','repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 10%,transparent 10% 25%)','linear-gradient(#a63a44,#7c2630)']],
+['x-check','Checkered','#3d4a63','#ffffff',['repeating-conic-gradient(#3d4a63 0 25%,#56688a 0 50%) 0 0 / 20% 14% repeat']],
+['x-marble','Marble','#b9b6b0','#222222',['linear-gradient(115deg,transparent 30%,rgba(90,90,100,.35) 31%,transparent 34%)','linear-gradient(60deg,transparent 58%,rgba(90,90,100,.25) 59%,transparent 62%)','linear-gradient(160deg,#f7f5f0,#d5d2cc)']],
+['x-stars','Starry','#10163a','#ffffff',['radial-gradient(#ffe9a8 8%,transparent 10%) 0 0 / 18% 12% repeat','linear-gradient(#1a2358,#080c24)']],
+['x-bubbles','Bubbles','#1d6f9c','#ffffff',['radial-gradient(circle,rgba(255,255,255,.22) 45%,transparent 47%) 0 0 / 28% 20% repeat','linear-gradient(#2b90c4,#155478)']],
+['x-sunrise','Sunrise','#c2563a','#ffffff',['radial-gradient(circle at 50% 78%,#ffe08a 0 14%,transparent 30%)','linear-gradient(#3d2a63,#c2456b 55%,#f08a4b)']]];
+COVERS['Cute and fancy']=[['c-strawberry','Strawberry milk','#c9385a','#c9385a',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🍓</text>",'27% auto'),'linear-gradient(#ffd3dc,#ffd3dc)']],
+['c-bunny','Bunny','#6b4fb3','#6b4fb3',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🐰</text>",'27% auto'),'linear-gradient(#e9dcff,#e9dcff)']],
+['c-kitten','Kitten','#b5651d','#b5651d',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🐱</text>",'27% auto'),'linear-gradient(#ffe3c2,#ffe3c2)']],
+['c-panda','Panda','#2f6b47','#2f6b47',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🐼</text>",'27% auto'),'linear-gradient(#d9f2e0,#d9f2e0)']],
+['c-bows','Pink bows','#b83b73','#b83b73',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🎀</text>",'27% auto'),'linear-gradient(#ffe0ee,#ffe0ee)']],
+['c-daisy','Daisy field','#4f7a1f','#4f7a1f',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🌼</text>",'27% auto'),'linear-gradient(#cfe8a9,#cfe8a9)']],
+['c-blossom','Sakura','#a63d63','#a63d63',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🌸</text>",'27% auto'),'linear-gradient(#ffd9e6,#ffd9e6)']],
+['c-butterfly','Butterfly','#2b5d9b','#2b5d9b',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🦋</text>",'27% auto'),'linear-gradient(#d6ecff,#d6ecff)']],
+['c-cloud','Sleepy clouds','#23658f','#23658f',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>☁️</text>",'27% auto'),'linear-gradient(#aee0ff,#aee0ff)']],
+['c-rainbow','Rainbow','#8a6100','#8a6100',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🌈</text>",'27% auto'),'linear-gradient(#fff3c4,#fff3c4)']],
+['c-moon','Sweet dreams','#ffe9a8','#ffe9a8',['radial-gradient(ellipse 46% 17% at 50% 50%,#2a2650 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🌙</text>",'27% auto'),'linear-gradient(#3b3668,#3b3668)']],
+['c-lemon','Lemon fresh','#6d6400','#6d6400',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🍋</text>",'27% auto'),'linear-gradient(#fff6a8,#fff6a8)']],
+['c-mushroom','Mushroom','#8a3b2a','#8a3b2a',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🍄</text>",'27% auto'),'linear-gradient(#f3e1c7,#f3e1c7)']],
+['c-hearts','Sweethearts','#c2255c','#c2255c',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>💗</text>",'27% auto'),'linear-gradient(#fff0f3,#fff0f3)']],
+['c-cupcake','Cupcake','#9c4f7a','#9c4f7a',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🧁</text>",'27% auto'),'linear-gradient(#ffe8d6,#ffe8d6)']],
+['c-bear','Teddy','#7a4a1e','#7a4a1e',['radial-gradient(ellipse 46% 17% at 50% 50%,#fffaf4 0 96%,transparent 100%)',tile("<text x='20' y='27' font-size='19' text-anchor='middle'>🧸</text>",'27% auto'),'linear-gradient(#f6ddb8,#f6ddb8)']]];
+const em=e=>tile("<text x='20' y='27' font-size='17' text-anchor='middle'>"+e+"</text>",'26% auto');
+const plate=c=>'radial-gradient(ellipse 46% 17% at 50% 50%,'+c+' 0 96%,transparent 100%)';
+COVERS['Lock diaries']=[['k-sweet','Sweet gingham lock','#f2b98a','#8a5a14',['radial-gradient(circle at 18% 16%,#ffd84d 0 3%,transparent 3.5%)','radial-gradient(circle at 82% 30%,#ffd84d 0 2.5%,transparent 3%)','radial-gradient(circle at 20% 82%,#f28aa8 0 4%,transparent 4.5%)','radial-gradient(circle at 76% 86%,#8cc9e8 0 3.5%,transparent 4%)','repeating-linear-gradient(0deg,rgba(242,170,110,.32) 0 12px,transparent 12px 24px)','repeating-linear-gradient(90deg,rgba(242,170,110,.32) 0 12px,transparent 12px 24px)','#fff6e8']],['k-custom','Your photo + lock','#c9718c','#fff',['linear-gradient(#f7c6d5,#e79ab2)']]];
+COVERS['Dreamy and fancy']=[['f-fairy','Fairy garden','#2f5d46','#2f5d46',[plate('#fffaf4'),stitch,em('🧚'),'linear-gradient(160deg,#eafff1,#7fc9a0)']],['f-unicorn','Unicorn','#7b4bb3','#7b4bb3',[plate('#fffaf4'),stitch,em('🦄'),'linear-gradient(160deg,#ffd6f5,#c9d8ff)']],['f-mermaid','Mermaid','#146c78','#146c78',[plate('#fffaf4'),stitch,em('🧜‍♀️'),'linear-gradient(160deg,#b8fff1,#a9b8ff)']],['f-swan','Swan lake','#3f5f8f','#3f5f8f',[plate('#fffaf4'),stitch,em('🦢'),'linear-gradient(160deg,#e8f1ff,#b7c9ee)']],['f-peach','Peachy','#b4532f','#8f3d1e',[plate('#fffaf4'),stitch,em('🍑'),'linear-gradient(160deg,#ffe5d4,#ffb89a)']],['f-cherry','Cherry pop','#b0183d','#9a1035',[plate('#fffaf4'),stitch,em('🍒'),'linear-gradient(160deg,#fff0f3,#ffb3c4)']],['f-crown','Princess','#8c3f7d','#7a2f6c',[plate('#fffaf4'),stitch,em('👑'),'linear-gradient(160deg,#ffe3fa,#e7a9e0)']],['f-ballet','Ballerina','#a8506c','#8c3854',[plate('#fffaf4'),stitch,em('🩰'),'linear-gradient(160deg,#fff1f4,#f6c6d3)']],['f-boba','Boba tea','#6d4327','#5c361d',[plate('#fffaf4'),stitch,em('🧋'),'linear-gradient(160deg,#f7e8d7,#d7b28f)']],['f-penguin','Penguin','#1f4e73','#1f4e73',[plate('#fffaf4'),stitch,em('🐧'),'linear-gradient(160deg,#e6f6ff,#a9d6f2)']],['f-frog','Froggy','#3c6b1f','#2f5716',[plate('#fffaf4'),stitch,em('🐸'),'linear-gradient(160deg,#eefcd8,#bde589)']],['f-bee','Honey bee','#7a5700','#5e4300',[plate('#fffaf4'),stitch,em('🐝'),'linear-gradient(160deg,#fff7cc,#ffdb5c)']],['f-shell','Seashell','#9a5a52','#7d423b',[plate('#fffaf4'),stitch,em('🐚'),'linear-gradient(160deg,#fff3ea,#f4c9bd)']],['f-galaxy','Galaxy','#4b2a7b','#ffe9a8',[plate('rgba(10,5,25,.72)'),stitch,em('✨'),'linear-gradient(160deg,#141033,#4b2a7b 55%,#b0479a)']],['f-royal','Royal velvet','#5a1650','#ffe9a8',[plate('rgba(10,5,25,.72)'),stitch,em('⚜️'),'linear-gradient(160deg,#2a0a2e,#5a1650 55%,#8d2a5f)']],['f-firefly','Fireflies','#0f3d3a','#ffe9a8',[plate('rgba(10,5,25,.72)'),stitch,em('🌟'),'linear-gradient(160deg,#06201f,#0f3d3a 55%,#1f6253)']],['f-rose','Midnight rose','#4a0f1e','#ffe9a8',[plate('rgba(10,5,25,.72)'),stitch,em('🌹'),'linear-gradient(160deg,#190609,#4a0f1e 55%,#7c1b30)']],['f-aurora','Aurora','#14606b','#ffe9a8',[plate('rgba(10,5,25,.72)'),stitch,em('❄️'),'linear-gradient(160deg,#0b1d3a,#14606b 55%,#6a4fa3)']]];
 let coverCss='';
 for(const list of Object.values(COVERS))for(const[id,,edge,ink,bg]of list){
  if(!bg)continue;
@@ -1523,8 +1644,15 @@ for(const list of Object.values(COVERS))for(const[id,,edge,ink,bg]of list){
  coverCss+='html[data-cv='+id+']{--cvc:'+edge+'}'+big+'{'+paint+'--on:'+ink+';color:var(--on);box-shadow:inset 0 0 40px rgba(0,0,0,.25)}'+small+'{'+paint+'}';
 }
 document.head.append(Object.assign(el('style',coverCss),{id:'coverstyle'}));
-const current=()=>Object.values(COVERS).flat().some(c=>c[0]===settings.cover)?settings.cover:'classic';
+const current=()=>settings.cover==='custom'&&settings.coverImg?'custom':Object.values(COVERS).flat().some(c=>c[0]===settings.cover)?settings.cover:'classic';
+function showNow(){
+ let box=$('nowon');if(!box){box=el('div','');box.id='nowon';$('shelfmsg').after(box)}
+ const d=shelf.list.find(x=>x.id===shelf.active)||{id:''},pic=el('span',''),txt=el('span',settings.name||d.name||'My Diary'),u=el('small','');
+ pic.className='dthumb dmini';u.className='inuse';u.append(el('i',''),'In use now');txt.append(u);box.replaceChildren(pic,txt);paintMini(pic,d,true);
+ if(!$('diaries').hidden)drawShelf();
+}
 function wear(){
+ setTimeout(loadCover);setTimeout(showNow);
  const id=current(),root=document.documentElement;
  if(id==='classic')root.removeAttribute('data-cv');else root.setAttribute('data-cv',id);
  document.querySelectorAll('.dpick').forEach(b=>{const on=b.dataset.id===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1534,10 +1662,7 @@ for(const[title,list]of Object.entries(COVERS)){
  for(const[id,name]of list){
   const b=el('button',''),t=el('span',''),n=el('span',name);b.type='button';b.className='dpick';b.dataset.id=id;t.className='dthumb';t.dataset.cv=id;
   b.append(t,n);row.append(b);
-  b.onclick=()=>{
-   if(!ready){$('shelfmsg').textContent='Your diary is still loading. Try again in a moment.';return}
-   $('shelfmsg').textContent='';settings.cover=id;saveLook();wear();
-  };
+  b.onclick=id==='k-custom'?()=>{window.pickAs=id;$('coverpick').click()}:()=>setCover(id);
  }
  $('shelves').append(el('h3',title),row);
 }
@@ -1547,6 +1672,76 @@ $('shelf').onclick=e=>{if(e.target===$('shelf'))$('shelf').hidden=true};
 wear();
 for(const i of['gap','gap2'])$(i).addEventListener('input',()=>settings.gapSet=true);
 
+
+let coverId='';
+async function loadCover(){
+ const id=['custom','k-custom'].includes(settings.cover)?settings.coverImg:'';if(!id||id===coverId)return;coverId=id;
+ try{
+  const blob=await getBlob(id);if(!blob){coverId='';return}
+  const url=await dataUrl(blob),img=new Image();img.src=url;await img.decode();
+  const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.drawImage(img,0,0,48,48);
+  // the most common colour in the picture
+  const px=g.getImageData(0,0,48,48).data,groups={};let best=[0,0,0,0];
+  for(let i=0;i<px.length;i+=4){const q=groups[(px[i]>>5)+','+(px[i+1]>>5)+','+(px[i+2]>>5)]||=[0,0,0,0];q[0]++;q[1]+=px[i];q[2]+=px[i+1];q[3]+=px[i+2];if(q[0]>best[0])best=q}
+  const edge='rgb('+best.slice(1).map(v=>Math.round(v/best[0]))+')';
+  const lum=(best[1]*.299+best[2]*.587+best[3]*.114)/best[0];
+  let lk=$('lockcolour');if(!lk){lk=document.createElement('style');lk.id='lockcolour';document.head.append(lk)}
+  lk.textContent='html[data-cv=k-custom] :is(#book,#mini) .strap{background:linear-gradient(color-mix(in srgb,'+edge+' 75%,#fff),'+edge+');outline-color:color-mix(in srgb,'+edge+' 40%,'+(lum>140?'#000':'#fff')+')}.dthumb[data-cv=k-custom]::after{background:'+edge+'}';
+  let tag=$('customcover');if(!tag){tag=document.createElement('style');tag.id='customcover';document.head.append(tag)}
+  tag.textContent='html:is([data-cv=custom],[data-cv=k-custom]){--cvc:'+edge+'}html:is([data-cv=custom],[data-cv=k-custom]) :is(#book .cover,#mini .cover,.homecover){background:url('+url+') center/cover;--on:#fff;color:#fff;text-shadow:0 1px 5px #000}.dthumb[data-cv=custom],.dthumb[data-cv=k-custom]{background:url('+url+') center/cover}';
+  drawBook();
+ }catch(e){coverId=''}
+}
+(()=>{
+ const make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+ const button=(text,fn,cls)=>{const b=make('button',text,cls);b.type='button';b.onclick=fn;return b};
+ // names hold two lines at most
+ for(const i of['name','owner'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&$(i).value.includes('\n'))e.preventDefault()});
+ // gallery cover
+ const pick=make('input');pick.type='file';pick.accept='image/*';pick.hidden=true;pick.id='coverpick';
+ pick.onchange=async()=>{
+  const f=pick.files[0];pick.value='';if(!f)return;
+  try{const blob=await shrink(f),id='local:'+Date.now();await idb('readwrite',m=>m.put(blob,id));
+   setCover(window.pickAs||'custom',id)}
+  catch(e){$('shelfmsg').textContent='That picture couldn’t be used. Try another.'}
+ };
+ $('shelves').prepend(button('🖼 Custom cover from gallery',()=>{window.pickAs='';pick.click()},'wide'),pick);
+ // theme and instructions
+ const setTheme=t=>{const r=document.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme;try{localStorage.setItem('diary-theme',t)}catch(e){}
+  [...drop.children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));setTimeout(()=>drawBook())};
+ const drop=make('div','','drop3');
+ for(const[t,n]of[['dark','🌙 Dark'],['light','☀️ Light'],['','📱 Sync to the device']]){const b=button(n,()=>setTheme(t),'wide');b.dataset.t=t;drop.append(b)}
+ const themeBtn=button('🎨 Theme ▾',()=>drop.classList.toggle('open'),'wide');
+ function overlay(title){
+  const o=make('div','','ov'),box=make('div'),head=make('header');head.append(make('h2',title),button('✕',()=>o.hidden=true));
+  box.append(head);o.append(box);o.hidden=true;o.onclick=e=>{if(e.target===o)o.hidden=true};document.body.append(o);return[o,box];
+ }
+ const HELP=[["Write and read", "On the front cover, tap Write to add to your diary or Read to look through it. In Read mode nothing can be changed."], ["Open and close", "Tap Open the diary or the cover to begin. Close returns to the cover, and Back to main page goes to the first screen. Menu opens the setup page."], ["Turning pages", "Swipe the page to turn it. Home Pg jumps to the start and End Pg to the end. Swiping does not turn pages while Draw, Highlight or Rubber is on."], ["Full screen", "Tap Full Screen to change the full screen view, and Exit to leave it."], ["Date, time and title", "Change the date and time at the top of a page, then type the entry title and your text."], ["Mood and emoji", "Tap 😊 to choose an emoji and type your mood beside it."], ["Delete an entry", "Delete entry removes the entry on that page."], ["Bookmarks", "Tap the ribbon on a page to bookmark it. 🔖 Bookmarks lists them, where you can name them."], ["Search the diary", "Use the search box to find words, a date or a page number."], ["Style / Insert toolbar", "Tap Style / Insert on a page to open the writing tools. ✕ closes them."], ["Headings and formatting", "H1 and H2 make headings, Aa is normal text. B bold, I italic, U underline, the struck T clears formatting. Left, Centre and Right align text."], ["Text size and colour", "Select text, then tap a size or colour. Reset text size returns the selected text, or the whole page, to normal. Lines widen to fit big text."], ["Line gap", "Move the Line gap slider. Reset gap returns it to 32."], ["Photos", "📷 Photo adds a picture. Tap it to view, zoom or remove it."], ["Audio and recording", "Tap 🎵 Audio / Record to record or pick a sound from your phone."], ["Play a recording", "Tap Play recording to play, and tap again to pause. Slide your finger along the bar to move forward or back."], ["Delete a recording", "Press and hold the recording for 3 seconds, then choose Delete or Keep. This works while writing, not in Read mode."], ["Main page buttons", "Write opens your diary for writing, Read opens it for reading only, and Menu opens the setup page."], ["Menu buttons", "On the setup page, ☰ opens settings and 📔 opens the diary covers."], ["Next page", "Next Pg at the bottom of a page takes you to the following page."], ["More writing lines", "Drag ⇕ drag for more lines downwards to make a page longer."], ["Alignment", "Left, Centre and Right move your text."], ["Undo and redo", "↶ Undo and ↷ Redo step back and forward through your changes."], ["Viewing photos", "Tap a photo, then use + and − to zoom, Fit to reset, Remove photo to delete it, or ✕ to close."], ["Background photo", "Under Page style choose Custom photo, then Choose background photo."], ["Cover in use", "Tap 📔 to see the cover in use at the top, marked with a blue dot."], ["Shared links", "Anyone with a share link can read the shared pages, so send it only to people you trust. Sharing needs Google sign-in."], ["Offline", "Once your diary has loaded on this phone, it opens from the saved copy and updates when you’re online."], ["Draw, highlight and rubber", "Choose a tool and use your finger. Set colour and thickness. Swipe the Rubber to erase drawings. Undo and Redo step back and forward."], ["Diary title and name", "Set the diary title and your name on the setup page. Press Enter for a second line. 🎨 changes their colour."], ["Name styles and fonts", "Diary name style and Writer’s name style change the cover lettering. Page font changes the writing font."], ["Page style", "Choose lined, dotted, graph, themed pages and more. Custom photo uses your own background."], ["Different style for some pages", "Enter From page and To page, pick a style and tap Add."], ["Photo and audio styles", "Audio style and Pic style add a plaster, pin, clip, ribbon or your own emoji."], ["Diary colour and date", "Set the diary colour and the initiation date on the setup page."], ["Cover styles", "Tap 📔 and pick a cover, including the Cute and fancy set."], ["Custom cover", "Tap 📔, then Custom cover from gallery. The picture goes on the front and back."], ["Turn the 3D diary", "Swipe the diary on the setup page to spin or flip it."], ["Add and switch diaries", "☰ → Add Diary. New diary creates one and tapping a diary opens it. The blue dot marks the one in use."], ["Categories and order", "Type a category and tap Add. Rename it with ✏️, drag ☰ to reorder, and use the list beside a diary to move it."], ["Delete diaries", "🗑 deletes a diary or all diaries. Clear Entire Diary empties only the open one. This can’t be undone."], ["Animations and sounds", "The switches in the ☰ menu control book and page animation and their sounds."], ["Theme", "☰ → Theme: Dark, Light, or Sync to the device."], ["Share", "☰ → Share. Choose a diary, then the full diary or selected pages."], ["Google account", "Tap your picture at the top right to switch or add an account, or sign out."], ["Saving and sync", "Signed in, your entries save to your Google account. Signed out, they stay on this device."], ["Install the app", "Android: install the .apk. iPhone: open the site in Safari, tap Share, then Add to Home Screen."]];
+ const[help,hbox]=overlay('Instructions'),find=make('input'),list=make('div');
+ find.type='search';find.placeholder='Search instructions';find.setAttribute('aria-label',find.placeholder);
+ const draw=()=>{const q=find.value.trim().toLowerCase();list.textContent='';
+  for(const[t,d]of HELP)if((t+' '+d).toLowerCase().includes(q))list.append(make('h3',t),make('p',d));
+  if(!list.firstChild)list.append(make('p','Nothing found. Try another word.'))};
+ find.oninput=draw;hbox.append(find,list);
+ const first=$('adddiary');first.before(themeBtn,drop,button('Instructions ↗',()=>{find.value='';draw();help.hidden=false},'wide'));
+ let saved='';try{saved=localStorage.getItem('diary-theme')||''}catch(e){}setTheme(saved);
+ // Google-style account window
+ if(!window.firebase||window.SHARE)return;
+ const[acc,abox]=overlay('Accounts'),body=make('div');abox.append(body);
+ const read=()=>{try{return JSON.parse(localStorage.getItem('diary-accounts'))||[]}catch(e){return []}};
+ const signIn=hint=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters(hint?{login_hint:hint}:{prompt:'select_account'});
+  firebase.auth().signInWithPopup(p).then(()=>location.reload()).catch(e=>body.append(make('p','Sign-in didn’t work: '+e.code)))};
+ const row=(a,fn,now)=>{const b=button('',fn,'acc'+(now?' on':''));const i=make('img');i.referrerPolicy='no-referrer';i.alt='';if(a.photo)i.src=a.photo;const t=make('span');t.append(make('b',a.name||a.email),make('small',a.email+(now?' · signed in':'')));b.append(i,t);return b};
+ $('who').style.cursor='pointer';
+ $('who').onclick=()=>{
+  const u=firebase.auth().currentUser;let all=read();body.textContent='';
+  if(u){const me={email:u.email,name:u.displayName,photo:u.photoURL};all=[me,...all.filter(a=>a.email!==me.email)];try{localStorage.setItem('diary-accounts',JSON.stringify(all))}catch(e){}}
+  all.forEach(a=>{const now=u&&a.email===u.email;body.append(row(a,()=>{if(!now)signIn(a.email)},now))});
+  body.append(button(u?'＋ Add another account':'Sign in with Google',()=>signIn(),'wide'));
+  if(u)body.append(button('Sign out',()=>firebase.auth().signOut().then(()=>location.reload()),'wide'));
+  acc.hidden=false;
+ };
+})();
 function mine(snap,id){const p=pre(id);return snap.docs.filter(d=>id?d.id.startsWith(p):d.id!=='shelf'&&!/^Dn\d+__/.test(d.id)).map(d=>[d.id.slice(p.length),d.data()])}
 function saveShelf(){try{localStorage.setItem('diary-shelf',JSON.stringify(shelf))}catch(e){}if(dbase)dbase.doc('shelf').set(JSON.parse(JSON.stringify(shelf))).catch(()=>dmsg('Couldn’t save the diary list to your account.'))}
 const dmsg=t=>$('dmsg').textContent=t,dname=d=>(d.id===shelf.active?$('name').value.trim():d.name)||'My Diary';
@@ -1568,7 +1763,7 @@ async function openDiary(id){
 function keepCurrent(){saveLook();const d=shelf.list.find(x=>x.id===shelf.active);if(d)d.name=$('name').value.trim()}
 const blank=cat=>{const d={id:'n'+Date.now(),cat,name:''};shelf.list.push(d);return d};
 async function erase(id){
- const data=await readDiary(id),ids=[data.look.bg];
+ const data=await readDiary(id),ids=[data.look.bg,data.look.coverImg];
  for(const v of Object.values(data.entries))ids.push(...[...String(v.text||'').matchAll(/data-id="([^"]+)"/g)].map(m=>m[1]),...(v.photos||[]),...(v.audio||[]));
  if(dbase){const snap=await dbase.get();for(const[k]of mine(snap,id))await dbase.doc(pre(id)+k).delete()}
  else for(const k of['diary','diary-marks','diary-look'])localStorage.removeItem(LK(k,id));
@@ -1620,6 +1815,12 @@ function grip(box,item,isCat){
   addEventListener('pointermove',move);addEventListener('pointerup',done);addEventListener('pointercancel',done);
  };
 }
+function paintMini(pic,d,on){
+ const paint=(cover,img)=>{const cv=on?current():cover==='custom'&&img?'custom':cover||'classic';pic.dataset.cv=cv;
+  if(cv==='custom'||cv==='k-custom')getBlob(on?settings.coverImg:img).then(b=>b&&dataUrl(b)).then(u=>{if(u)pic.style.background='url('+u+') center/cover'}).catch(()=>{})};
+ paint(d.cover,d.coverImg);
+ if(!on&&d.cover===undefined&&ready)readDiary(d.id).then(x=>{d.cover=x.look.cover||'classic';d.coverImg=x.look.coverImg||'';paint(d.cover,d.coverImg)}).catch(()=>{});
+}
 function drawShelf(){
  const L=$('dlist');L.textContent='';
  for(const c of[{id:'',name:'No category'},...shelf.cats]){
@@ -1635,7 +1836,10 @@ function drawShelf(){
   const inside=shelf.list.filter(d=>d.cat===c.id);
   inside.forEach(d=>{
    const row=el('div','');row.className='ditem'+(d.id===shelf.active?' on':'');row.dataset.d=d.id;
-   btn(row,(d.id===shelf.active?'✓ ':'📔 ')+dname(d),()=>act(async()=>{if(d.id!==shelf.active){keepCurrent();await openDiary(d.id)}toSetup()})).className='dopen';
+   const open=btn(row,'',()=>act(async()=>{if(d.id!==shelf.active){keepCurrent();await openDiary(d.id)}toSetup()}));open.className='dopen';
+   const on=d.id===shelf.active,pic=el('span',''),txt=el('span',dname(d));pic.className='dthumb dmini';paintMini(pic,d,on);
+   if(on){const u=el('small','');u.className='inuse';u.append(el('i',''),'In use now');txt.append(u)}
+   open.append(pic,txt);
    const tools=el('div','');
    grip(tools,row,false);
    const sel=document.createElement('select');sel.setAttribute('aria-label','Category');
@@ -1759,6 +1963,21 @@ async function cloudDrop(id){
  await c.collection('mediaindex').doc(id).set({gone:true});
  for(const d of(await c.collection('media').where('id','==',id).get()).docs)await d.ref.delete();
 }
+async function refresh(){
+ try{
+  const snap=await dbase.get(),dirty=window.dirtyDocs||new Set(),was=shelf.active;
+  const sd=snap.docs.find(d=>d.id==='shelf');
+  if(sd&&!dirty.has('shelf')){useShelf(sd.data());if(shelf.list.some(d=>d.id===was))shelf.active=was;else{await openDiary(shelf.active);return}}
+  if(shelf.active!==was)return;
+  const now=new Map(mine(snap,was)),before=JSON.stringify([entries,marks,settings]),mineNow=k=>dirty.has(pre(was)+k);
+  for(const k of Object.keys(entries))if(!now.has(k)&&!mineNow(k))delete entries[k];
+  for(const[k,v]of now){if(mineNow(k))continue;
+   if(k==='bookmarks')marks={...v.list};else if(k==='settings'){if(!touched){settings={...v,last:settings.last};fill()}}else entries[k]=v}
+  if(before!==JSON.stringify([entries,marks,settings])&&!busy&&!g&&!$('form').contains(document.activeElement))render();
+  if(!$('diaries').hidden)drawShelf();
+  wear();
+ }catch(e){}
+}
 function useLocal(){col=null;$('who').textContent='Not signed in: saved on this device';entries=local();try{marks=JSON.parse(localStorage.getItem(LK('diary-marks')))||{}}catch(e){}say('Entries are saved on this device only.');start()}
 render();
 (async()=>{
@@ -1768,12 +1987,13 @@ render();
   const[db,user,as]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);assets=as;
   if(!db||!user)return useLocal();
   dbase=db.collection('data/users/'+await user.id());
-  const snap=await dbase.get();
+  let snap,cached=false;try{const c=await dbase.get('cache');if(c.docs.length){snap=c;cached=true}}catch(e){}
+  if(!cached)for(let n=1;;n++){try{snap=await dbase.get();break}catch(e){if(n>2)throw e;await new Promise(ok=>setTimeout(ok,800*n))}}
   const sd=snap.docs.find(d=>d.id==='shelf');if(sd)useShelf(sd.data());col=wrap(shelf.active);
   for(const[id,v]of mine(snap,shelf.active)){if(id==='bookmarks')marks={...v.list};else if(id!=='settings')entries[id]=v;else if(!touched){settings={...v};fill()}else settings.last=v.last}
   $('status').textContent='Your entries are private to your account.';
-  showFace();start();
- }catch(e){$('status').textContent='Couldn’t load your diary. Refresh to try again.'}
+  showFace();start();if(cached)refresh();
+ }catch(e){loadError=e.code||e.message||'error';$('status').textContent='Couldn’t load your diary ('+loadError+'). Refresh to try again.'}
 })();
 </script><script>
 let playing=null;
