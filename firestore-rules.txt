@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /diaries/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // share links: anyone with the exact link can read; only the owner can write
+    match /shares/{id} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      match /{part}/{item} {
+        allow read: if true;
+        allow write: if request.auth != null
+          && get(/databases/$(database)/documents/shares/$(id)).data.owner == request.auth.uid;
+      }
+    }
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function accepted(id) {
+      return exists(/databases/$(database)/documents/hub_requests/$(id))
+        && get(/databases/$(database)/documents/hub_requests/$(id)).data.status == 'accepted';
+    }
+    function friendOf(other) { return accepted(me() + '__' + other) || accepted(other + '__' + me()); }
+
+    match /hub_requests/{id} {
+      allow read: if signedIn() && (resource.data.from == me() || resource.data.to == me());
+      allow create: if signedIn() && request.resource.data.from == me()
+        && request.resource.data.to != me() && request.resource.data.status == 'pending'
+        && id == me() + '__' + request.resource.data.to;
+      allow update: if signedIn() && resource.data.to == me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'toName', 'toPhoto'])
+        && request.resource.data.status in ['accepted', 'declined'];
+      allow update: if signedIn() && resource.data.from == me()
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fromPhoto']);
+    allow delete: if signedIn() && (resource.data.from == me() || resource.data.to == me());
+    }
+
+    match /hub_diaries/{id} {
+      allow read: if signedIn() && (resource.data.owner == request.auth.uid || friendOf(resource.data.ownerEmail));
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.ownerEmail == me();
+      allow update: if signedIn() && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == request.auth.uid && request.resource.data.ownerEmail == me();
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /{part}/{item} {
+        allow read: if signedIn() && (
+          get(/databases/$(database)/documents/hub_diaries/$(id)).data.owner == request.auth.uid
+          || friendOf(get(/databases/$(database)/documents/hub_diaries/$(id)).data.ownerEmail));
+        allow write: if signedIn()
+          && get(/databases/$(database)/documents/hub_diaries/$(id)).data.owner == request.auth.uid;
+      }
+    }
+  }
+}

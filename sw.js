@@ -1,28 +1,96 @@
-// Keeps the diary page and its libraries on the phone for offline opening.
-const CACHE='diary-v1',LIBS=["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js", "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600&family=Patrick+Hand&family=Special+Elite&family=Sacramento&family=Allura&family=Parisienne&family=Caveat+Brush&family=Architects+Daughter&family=Permanent+Marker&family=Rock+Salt&family=Reenie+Beanie&family=Quicksand&family=Comfortaa&family=Fredoka&family=Merriweather&family=Cormorant+Garamond&family=Nothing+You+Could+Do&family=Indie+Flower&family=Shadows+Into+Light&family=Kalam&family=Gochi+Hand&family=Satisfy&family=Pacifico&family=Great+Vibes&family=Homemade+Apple&family=Amatic+SC&family=Comic+Neue&family=Nunito&family=Lora&family=Playfair+Display&family=Courier+Prime&display=swap"];
-const HOSTS=['www.gstatic.com','fonts.gstatic.com','fonts.googleapis.com','cdn.jsdelivr.net'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(CACHE);
- await c.add(new Request('./',{cache:'reload'}));
- await Promise.all(['manifest.json','icon-192.png','icon-512.png'].map(u=>c.add(u).catch(()=>{})));
- await Promise.all(LIBS.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{})));
- await self.skipWaiting();
-})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith('diary-')&&k!==CACHE)await caches.delete(k);
- await self.clients.claim();
-})()));
-self.addEventListener('fetch',e=>{
- const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
- const own=u.origin===location.origin,lib=HOSTS.includes(u.hostname);
- if(!own&&!lib||own&&u.pathname.startsWith('/__/'))return;
- const save=r=>{if(r.ok||r.type==='opaque'){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(q.mode==='navigate'?'./':q,copy)))}return r};
- if(lib){e.respondWith(caches.match(q).then(hit=>hit||fetch(q).then(save)));return}
- // own files: newest from the internet, saved copy when offline or very slow
- const saved=()=>caches.match(q.mode==='navigate'?'./':q);
- e.respondWith((async()=>{
-  const net=fetch(q).then(save);net.catch(()=>{});
-  const first=await Promise.race([net.catch(()=>null),new Promise(ok=>setTimeout(ok,4000,null))]);
-  return first||await saved()||net;
- })());
+/* My Diary PWA service worker.
+   Cache only the app shell and safe static dependencies. Firebase data/auth requests
+   remain online services; Firestore's own persistence handles its supported offline data. */
+const CACHE_NAME = 'my-diary-shell-v2';
+const SCOPE_URL = new URL(self.registration.scope);
+const CORE_FILES = [
+  './',
+  './index.html',
+  './style.css?v=2',
+  './purify.js?v=2',
+  './app.js?v=2',
+  './extras.js?v=2',
+  './more.js?v=2',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
+const LIBRARY_HOSTS = new Set([
+  'www.gstatic.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdn.jsdelivr.net'
+]);
+const withinScope = url => url.origin === SCOPE_URL.origin && url.pathname.startsWith(SCOPE_URL.pathname);
+const navigationKey = new Request(new URL('./', SCOPE_URL), { method: 'GET' });
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const requests = CORE_FILES.map(path => new Request(new URL(path, SCOPE_URL), { cache: 'reload' }));
+    // Fail installation if a required local app file is missing: a partial shell is not useful offline.
+    await cache.addAll(requests);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('my-diary-shell-') && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  const localAppRequest = withinScope(url) && !url.pathname.includes('/__/');
+  const externalLibraryRequest = LIBRARY_HOSTS.has(url.hostname);
+  if (!localAppRequest && !externalLibraryRequest) return;
+
+  // Third-party static libraries and fonts: cache-first, with network fallback.
+  if (externalLibraryRequest) {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response.ok || response.type === 'opaque') {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        return cached || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // App navigation: prefer fresh HTML, but never leave the user with a blank offline page.
+  // Static app assets use network-first too, so deployments update without a manual cache clear.
+  event.respondWith((async () => {
+    const key = request.mode === 'navigate' ? navigationKey : request;
+    const cached = await caches.match(key);
+    try {
+      const network = fetch(request).then(async response => {
+        if (response.ok && response.type !== 'opaque') {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(key, response.clone());
+        }
+        return response;
+      });
+      event.waitUntil(network.catch(() => {}));
+      const timeout = new Promise(resolve => setTimeout(() => resolve(null), 3500));
+      const response = await Promise.race([network, timeout]);
+      if (response) return response;
+      return cached || await network;
+    } catch (error) {
+      return cached || (request.mode === 'navigate' ? await caches.match(navigationKey) : null) || Response.error();
+    }
+  })());
 });
