@@ -165,6 +165,7 @@ players();
     if(o.value==='tape')for(const[c,r]of[['lt',-45],['rt',45],['lb',45],['rb',-45]]){const i=make('i');i.className='pvtape '+c;i.style.rotate=r+'deg';item.append(i)}
     else for(const c of sel.id==='pdeco'?['lt','rt','lb','rb']:['lt']){const i=make('i',o.value);i.className='pvmo '+c;item.append(i)}
     v.append(item)}
+   else if(sel.closest('#sharebox')&&shelf.list.some(x=>x.id===o.value)){const d=shelf.list.find(x=>x.id===o.value),t=make('span');t.className='dthumb';t.style.cssText='width:58px;height:80px;margin:0 auto';paintMini(t,d,d.id===shelf.active);v.append(t)}
    else v.textContent=icon(o);
    return v};
   for(const o of sel.options){

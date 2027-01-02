@@ -243,6 +243,7 @@ let tries=0;const wait=setInterval(()=>{const u=me();if(!u){if(++tries>60)clearI
  new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme','data-look','data-lookc','data-cv']});
  dark.addEventListener('change',paint);
  const row=document.createElement('label');row.className='sw-row';row.textContent='Sync the Diary with the theme';
+  queueMicrotask(()=>window.addFsRow&&addFsRow(row));
  const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('role','switch');sw.checked=on;row.append(sw);
  sw.onchange=()=>{on=sw.checked;try{localStorage.setItem('diary-sync',on?'1':'')}catch(e){}paint()};
  const drop=document.querySelector('.drop3:not(.npdrop)');if(drop&&drop.nextElementSibling)drop.nextElementSibling.after(row);
