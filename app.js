@@ -441,6 +441,7 @@ $('endpg').onclick=()=>{
 function search(){
  const F=$('found'),q=$('q').value.trim().toLowerCase();F.textContent='';
  if(!q||!ready)return;
+ if(locked()){F.append(el('p','Open the lock to search this diary.'));return}
  // each result is laid out like a bookmark: title, page and date, matching words, Jump
  const hit=(p,name,date,snip)=>{
   const row=el('div',''),info=el('span',''),meta=el('span',''),title=el('b',name||'Untitled page'),act=el('span',''),b=el('button','Jump');
@@ -953,9 +954,35 @@ new MutationObserver(()=>{if(!lockKind()){stopLock();lockP=0}paintLocks()}).obse
 new MutationObserver(followBook).observe($('intro'),{attributes:true,attributeFilter:['class','hidden']});
 const locked=()=>page<0&&(document.documentElement.dataset.cv||'').startsWith('k-')&&!strap.classList.contains('open');
 function nudge(){strap.classList.remove('nudge');void strap.offsetWidth;strap.classList.add('nudge');say('Tap or swipe the lock to open.')}
-function unlock(){
+function openLock(){
  if(busy||!locked())return;g=null;clearTimeout(timer);strap.classList.remove('nudge');strap.classList.add('open');lockClick(true);
  moveLock(1,1250,()=>{if(page<0){g=null;turnTo(settings.last||0)}setTimeout(()=>{if(page<0&&!busy)relock()},600)});
+}
+// Lock diaries ask for the phone's own screen lock (PIN, pattern, fingerprint or face) before opening
+let verifying=false;
+async function verifyOwner(){
+ const P=window.PublicKeyCredential;
+ if(!P||!(await P.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false))){say('This device has no screen lock the diary can use, so it opens without one.');return true}
+ const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+ const setup=async()=>{
+  const c=await navigator.credentials.create({publicKey:{challenge:rand(32),rp:{name:'My Diary'},user:{id:rand(16),name:'My Diary lock',displayName:'My Diary lock'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+  localStorage.setItem('diary-lockkey',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));
+ };
+ try{
+  const saved=localStorage.getItem('diary-lockkey');
+  if(!saved){await setup();return true}
+  await navigator.credentials.get({publicKey:{challenge:rand(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(saved),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});
+  return true;
+ }catch(e){
+  // a removed passkey would lock you out, so offer to set it up again (this asks for the screen lock too)
+  if(localStorage.getItem('diary-lockkey')&&confirm('Couldn’t verify. Set up the phone lock for this diary again?'))try{await setup();return true}catch(x){}
+  say('The diary stays locked.');return false;
+ }
+}
+async function unlock(){
+ if(busy||verifying||!locked())return;verifying=true;
+ const ok=await verifyOwner();verifying=false;
+ if(ok)openLock();else moveLock(0,500);
 }
 let downOn=false,tug=null,pulled=false;
 strap.onpointerdown=e=>{e.stopPropagation();downOn=true;pulled=false;tug={x:e.clientX,y:e.clientY};try{strap.setPointerCapture(e.pointerId)}catch(x){}};
@@ -2075,3 +2102,16 @@ render();
  }catch(e){loadError=e.code||e.message||'error';$('status').textContent='Couldn’t load your diary ('+loadError+'). Refresh to try again.'}
 })();
 
+
+// changing a Lock diary to an unlocked style needs the screen lock too
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('.dpick');
+ if(!b||b.dataset.ok||!lockKind()||(b.dataset.id||'').startsWith('k-'))return;
+ e.preventDefault();e.stopPropagation();
+ if(await verifyOwner()){b.dataset.ok='1';b.click();delete b.dataset.ok}
+},true);
+// installed app on a phone: hide the system bars when you enter from the home screen
+for(const id of['hwrite','hread','hmenu'])$(id).addEventListener('click',()=>{
+ const d=document.documentElement;
+ if(matchMedia('(display-mode: standalone)').matches&&matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+});
