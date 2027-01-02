@@ -66,7 +66,7 @@ const publish=d=>chain=chain.catch(()=>{}).then(async()=>{const u=me();if(!u||d.
  const pages=Object.entries(data.entries);
  const text=JSON.stringify([data.entries,look,data.marks]);let h0=0;for(let i=0;i<text.length;i++)h0=h0*31+text.charCodeAt(i)|0;const sig=text.length+':'+h0;
  const prev=await ref.get().then(x=>x.data()||null,()=>null),updatedAt=!prev?Date.now():prev.sig&&prev.sig!==sig?Date.now():prev.updatedAt||0;
- await ref.set({sig,updatedAt,ownerPhoto:pic(),owner:u.uid,ownerEmail:u.email,name:look.name||'My Diary',look:JSON.stringify(look),marks:JSON.stringify(data.marks),first:0,last:Math.max(0,...pages.map(([,v])=>v.page||0)),writingAt:0});
+ await ref.set({theme:window.myTheme?myTheme():'',sig,updatedAt,ownerPhoto:pic(),owner:u.uid,ownerEmail:u.email,name:look.name||'My Diary',look:JSON.stringify(look),marks:JSON.stringify(data.marks),first:0,last:Math.max(0,...pages.map(([,v])=>v.page||0)),writingAt:0});
  const ids=new Set(look.bg?[look.bg]:[]);if(look.coverImg)ids.add(look.coverImg);
  for(const[k,v]of pages){await ref.collection('docs').doc(k).set({j:JSON.stringify(v)});
   [...String(v.text||'').matchAll(/data-id="([^"]+)"/g)].forEach(m=>ids.add(m[1]));[...(v.photos||[]),...(v.audio||[])].forEach(x=>ids.add(x))}
@@ -216,6 +216,15 @@ let tries=0;const wait=setInterval(()=>{const u=me();if(!u){if(++tries>60)clearI
   // picking Dark, Light or Sync goes back to the original colours
   drop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;css.textContent='';delete root.dataset.look;for(const n in cards)cards[n].classList.toggle('on',n==='');try{localStorage.setItem('diary-apptheme','')}catch(e){}if(meta)meta.content=first;setTimeout(()=>{try{drawBook()}catch(e){}})})}
  let saved='';try{saved=localStorage.getItem('diary-apptheme')||''}catch(e){}apply(saved);
+ const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+ window.myTheme=()=>JSON.stringify({t:get('diary-theme'),v:all[get('diary-apptheme')]||null,s:get('diary-sync')==='1'});
+ // show a writer's theme while reading; only plain colour codes are accepted from someone else
+ window.useTheme=th=>{
+  const v=Array.isArray(th.v)&&th.v.length===5&&th.v.every(c=>/^#[0-9a-f]{6}$/i.test(c))?th.v:null;
+  if(v){all.__writer=v;apply('__writer')}
+  else{apply('');if(th.t==='dark'||th.t==='light')root.dataset.theme=th.t;else delete root.dataset.theme}
+  window.useSync&&window.useSync(!!th.s);
+ };
 })();
 
 ;
@@ -247,6 +256,7 @@ let tries=0;const wait=setInterval(()=>{const u=me();if(!u){if(++tries>60)clearI
  const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('role','switch');sw.checked=on;row.append(sw);
  sw.onchange=()=>{on=sw.checked;try{localStorage.setItem('diary-sync',on?'1':'')}catch(e){}paint()};
  const drop=document.querySelector('.drop3:not(.npdrop)');if(drop&&drop.nextElementSibling)drop.nextElementSibling.after(row);
+ window.useSync=v=>{on=v;paint()};
  paint();
 })();
 

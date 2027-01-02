@@ -210,7 +210,7 @@ players();
 // opening animation: specks of dust ride the edge of the diary as it appears
 (()=>{
  const done=()=>document.body.classList.remove('opening'),cover=document.querySelector('#home .homecover');
- if(window.SHARE){const l=document.createElement('div');l.id='hubload';l.setAttribute('role','status');l.innerHTML='<i></i>Opening diary…';document.body.append(l);return done()}
+ if(window.SHARE){if(window.sharedReady)return done();const l=document.createElement('div');l.id='hubload';l.setAttribute('role','status');l.innerHTML='<i></i>Opening diary…';document.body.append(l);return done()}
   if(!cover||matchMedia('(prefers-reduced-motion:reduce)').matches)return done();
  setTimeout(done,3200);
  const c=document.createElement('canvas'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1),bits=[];c.id='dust';

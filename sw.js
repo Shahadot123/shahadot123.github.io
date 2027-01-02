@@ -1,16 +1,16 @@
 /* My Diary PWA service worker.
    Cache only the app shell and safe static dependencies. Firebase data/auth requests
    remain online services; Firestore's own persistence handles its supported offline data. */
-const CACHE_NAME = 'my-diary-shell-v4';
+const CACHE_NAME = 'my-diary-shell-v6';
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   './',
   './index.html',
-  './style.css?v=4',
-  './purify.js?v=4',
-  './app.js?v=4',
-  './extras.js?v=4',
-  './more.js?v=4',
+  './style.css?v=6',
+  './purify.js?v=6',
+  './app.js?v=6',
+  './extras.js?v=6',
+  './more.js?v=6',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
